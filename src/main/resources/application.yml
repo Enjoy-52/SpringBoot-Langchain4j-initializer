@@ -1,0 +1,58 @@
+server:
+  port: 28081
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  # 从项目根目录的 .env 读取模型与密钥配置（properties 格式）
+  config:
+    import: optional:file:./.env[.properties]
+  mvc:
+    async:
+      request-timeout: 300000
+  ai:
+    # 阿里百炼
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: ${DASHSCOPE_MODEL:qwen-plus}
+          model-wanx: ${DASHSCOPE_MODEL_WANX:wanx2.1-t2i-turbo}
+          model-poster: ${DASHSCOPE_MODEL_POSTER:wanx-poster-generation-v1}
+    # 硅基流动（OpenAI 兼容）
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.siliconflow.cn}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:deepseek-ai/DeepSeek-R1}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:qwen2.5:0.5b}
+
+
+# 单元测试专用配置
+test:
+  chat:
+    prompt: 你好，你是谁？
+baidu:
+  map:
+    ak: ${BAIDU_MAP_AK:}
+
+langchain4j:
+  community:
+    dashscope:
+      embedding-model:
+        api-key: ${DASHSCOPE_API_KEY:}
+        model-name:
+      chat-model:
+        api-key: ${DASHSCOPE_API_KEY:}
+        model-name: ${DASHSCOPE_MODEL:qwen-plus}
+      streaming-chat-model:
+        api-key: ${DASHSCOPE_API_KEY:}
+        model-name: ${DASHSCOPE_MODEL:qwen-plus}
